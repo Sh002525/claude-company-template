@@ -1,0 +1,45 @@
+# Runtime data — never committed to the template
+# (users of this template SHOULD commit their own runtime data to their own private fork)
+# The template preserves the folder structure via .gitkeep placeholders;
+# actual .md content in runtime folders is git-tracked once the template is forked.
+
+# Python (for the generator script)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Credentials, secrets — nothing here should ever have these, but belt-and-suspenders
+.env
+.env.local
+*.key
+*.pem
+credentials.json
+secrets.json
+
+# Recycle bin — where AIs move files instead of deleting
+_recycle-bin/
+
+# Never commit user-specific vaults or private data
+# Add your own vault folder name here (the template ships without one)
+context-vault/
+*context-vault*/
+private/
+
+# Obsidian
+# The template itself ships no .obsidian config.
+# In your own private fork, you may choose to commit .obsidian/ so plugins &
+# hotkeys sync across machines. In the public template we ignore it to keep the
+# repo minimal.
+.obsidian/
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.trash/
+
