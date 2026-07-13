@@ -5,6 +5,8 @@ multi-department "company" — with role-based personas, cross-cutting skills, a
 knowledge vault. Drop it into any project and improve the quality of Claude's output by giving it
 the same context you'd give a real teammate.
 
+![claude-company-template overview — 6 departments around a central Secretary, with a shared Obsidian context vault at the bottom](assets/claude-company-template-diagram.png)
+
 **What it is**
 - A `.company/` directory structure with 6 departments (Secretary, Engineering, Infra-operation,
   Business, CareerManager, EnglishAdvisor) each with role specs, shared rules, and skill registries.
