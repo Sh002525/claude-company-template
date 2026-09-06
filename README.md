@@ -45,7 +45,7 @@ the same context you'd give a real teammate.
    - Install Obsidian (free, cross-platform)
    - Create the folder structure at your workspace root:
      ```
-     mkdir -p 00_Inbox/_processed 01_Project/_done 02_Ideas 03_Resources 04_Context
+     mkdir -p 00_Inbox/_processed 01_Project/_done 02_Ideas 03_Resources 04_Context 05_Studies 06_Todo
      ```
    - Open the workspace as an Obsidian vault (File → Open vault → this folder)
    - Populate `04_Context/` with 5–7 short files about yourself, your working style, your
@@ -123,7 +123,12 @@ my-workspace/                      ← open this folder in Obsidian AND from Cla
 ├── 01_Project/                    ← Obsidian vault: active projects
 ├── 02_Ideas/                      ← Obsidian vault: ideas / sparks
 ├── 03_Resources/                  ← Obsidian vault: references
+├── 05_Studies/                    ← Obsidian vault: study / lifelong-learning notes (optional)
+├── 06_Todo/                       ← Obsidian vault: master TODO dashboard (optional but recommended)
 ├── .obsidian/                     ← Obsidian config
+│
+├── .claude/                       ← from this template (project-level skills & hooks)
+│   └── skills/morning/            ← daily kickoff skill (see Skills section below)
 │
 └── .company/                      ← from this template
     ├── CLAUDE.md                  ← company-wide charter (Owner Profile, routing table, rules)
@@ -215,6 +220,23 @@ Cross-cutting skills (owned by Secretary, callable from any department):
 Skill implementations live under the owning department's `skills/` folder when actually built.
 Until then, the registry table in `.company/CLAUDE.md` **is** the spec.
 
+### Project-level skills (`.claude/skills/`)
+
+Distinct from the company skills registry above (which is invoked by department AIs), the template
+also ships **project-level skills** that Claude Code invokes via slash commands from the CLI.
+
+Currently included:
+
+- **`/morning`** (`.claude/skills/morning/SKILL.md`) — daily kickoff. Refreshes company context
+  (rereads `.company/CLAUDE.md` and the vault arrival files), scans recent notes for implicit
+  tasks, then updates `06_Todo/dashboard.md` with an execution-ordered Today list. Writes a
+  handoff entry to `04_Context/AI Handoff.md` at the end so the next session picks up cleanly.
+  Requires the vault to have `04_Context/` and `06_Todo/dashboard.md`; adjust the timezone
+  placeholder in the SKILL.md to your local timezone.
+
+Add your own project skills by creating `.claude/skills/<name>/SKILL.md` with a frontmatter
+containing `name`, `description`, and `trigger` (e.g., `/<name>`).
+
 ### Routines registry
 
 Scheduled/recurring routines (owned by Infra-operation):
@@ -258,6 +280,9 @@ your-vault/                          ← open this folder as an Obsidian vault
 │   ├── Working Style.md             ← how you like to be worked with
 │   ├── Technical Setup.md           ← your dev environment, tools, constraints
 │   └── Voice & Messaging.md         ← how you sound in writing (for content depts)
+├── 05_Studies/                      ← study notes / lifelong-learning (optional — e.g., {unit}/week{N}/notes.md)
+├── 06_Todo/                         ← master TODO dashboard (optional — used by the /morning skill)
+│   └── dashboard.md                 ← Today / This Week / Upcoming / Recently Completed
 └── .obsidian/                       ← Obsidian config (auto-generated, safe to commit)
 ```
 
@@ -350,9 +375,11 @@ routability.
   leaking the source-side patterns.
 - **A working vault** — the vault is your own knowledge. The template references the protocol but
   doesn't provide a starter vault.
-- **Skill implementations** — only the registry (spec) is included. Implementations belong to the
-  owning department's `skills/` folder and get built as needed.
-- **Routines** — same as skills, only the registry.
+- **Company skill implementations** — only the registry (spec) for cross-cutting company skills
+  (qa-review, brand-voice, etc.) is included. Implementations belong to the owning department's
+  `skills/` folder and get built as needed. (Note: the `.claude/skills/morning/` project-level
+  skill **is** included as an example of a shipped skill — see the Skills section above.)
+- **Routines** — same as company skills, only the registry.
 
 ---
 

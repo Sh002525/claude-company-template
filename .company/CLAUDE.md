@@ -149,6 +149,8 @@ Per `00_Inbox/English first basis.md` (archived 2026-05-30), overall operations 
 | `02_Ideas/` | Ideas and inspirations. |
 | `03_Resources/` | Objective sources (articles, papers, assignment briefs). |
 | `04_Context/` | Foundational context that every AI reads first. |
+| `05_Studies/` | Study / lifelong-learning notes (optional). Suggested structure: `{unit}/week{N}/notes.md` for course-based learning, or free-form for self-directed study. |
+| `06_Todo/` | Master TODO dashboard (optional but recommended). Used by the `/morning` project-level skill to produce a daily execution-ordered task list at `06_Todo/dashboard.md`. |
 
 ### AI Arrival Protocol (run before starting any task)
 1. Read `04_Context/_My Context.md` — the vault master index
